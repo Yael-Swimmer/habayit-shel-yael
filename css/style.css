@@ -153,13 +153,135 @@ a {
   z-index: 1;
 }
 
-.hero-illustration {
+/* ===== איור הפתיח (פנורמה) =====
+   ברירת מחדל: מתפרס על כל רוחב המסך. הקיר והרצפה נמשכים הצידה בצבעים שנדגמו משולי התמונה,
+   ומתחת לרצפה מתחיל צבע האתר. בטלפון מוצג החלק המרכזי של התמונה (חיתוך), כדי שהפרטים יישארו גדולים. */
+.hero {
+  padding-top: 0;
+}
+
+.hero-art {
+  position: relative;
+  width: 100vw;
+  margin: 0 calc(50% - 50vw) 44px;
+  background:
+    linear-gradient(to bottom, #b7c4b0 0 71.9%, #e8ddd0 71.9% 74.2%, #f6cf61 74.2%) left / 50% 100% no-repeat,
+    linear-gradient(to bottom, #b7c4b0 0 68%, #e8dccb 68% 69.9%, #f6d05f 69.9%) right / 50% 100% no-repeat;
+}
+
+.hero-art-window {
+  position: relative;
+  width: min(100%, max(calc(70vh * 2.3229), 900px), 1560px);
+  margin: 0 auto;
+  overflow: hidden;
+  direction: ltr; /* העמוד RTL - כאן מרכזים את הבמה הרחבה בלי תלות בכיוון */
+}
+
+/* הבמה: יחס התמונה המקורי. בטלפון היא רחבה מהמסך ומרוכזת (נחתכת בצדדים) */
+.hero-art-stage {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100%, 1100px);
+  aspect-ratio: 2000 / 861;
+  line-height: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 2%, #000 98%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 2%, #000 98%, transparent 100%);
+}
+
+.hero-art-img,
+.hero-art-bg {
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: 300px;
-  max-height: 40vh;
-  margin: 0 auto 28px;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-art-bg,
+.hero-art-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hero-art-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-art.is-live .hero-art-bg,
+.hero-art.is-live .hero-art-canvas {
+  opacity: 1;
+}
+
+/* פתיח: בזמן שהעציץ מצויר, הרקע המלא (עם העציץ) מוסתר; בסוף הוא נעשה גלוי בהדרגה */
+.hero-art.is-live.intro-active .hero-art-bg-full {
+  opacity: 0;
+}
+
+.hero-art-plantvid,
+.hero-art-lavender {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+/* ===== פרפר שמתעופף בתוך האיור ===== */
+.hero-butterfly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 3;
+}
+
+.hero-butterfly.is-on {
+  opacity: 1;
+  transition: opacity 1.2s ease;
+}
+
+.hero-butterfly {
+  aspect-ratio: 264 / 216;
+}
+
+.hb-wing {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 60.6%;
+  display: block;
+  user-select: none;
+  filter: drop-shadow(0 1.5px 1.5px rgba(70, 55, 90, 0.2));
+  animation: hb-flap 0.26s ease-in-out infinite alternate;
+}
+
+/* כנף שמאל (שיקוף) וכנף ימין נפגשות באמצע; הכיווץ סביב קו הגוף */
+.hb-wing-l {
+  left: 0;
+  transform-origin: 82.5% 50%;
+}
+
+.hb-wing-r {
+  left: 39.4%;
+  transform-origin: 17.5% 50%;
+  animation-delay: 0.01s;
+}
+
+@keyframes hb-flap {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.28); }
+}
+
+/* כשנח על העציץ: כנפיים מקופלות ופתיחה איטית מדי פעם */
+.hero-butterfly.is-perched .hb-wing {
+  animation: hb-rest 3.4s ease-in-out infinite;
+}
+
+@keyframes hb-rest {
+  0%, 45% { transform: scaleX(0.22); }
+  58% { transform: scaleX(0.95); }
+  72%, 100% { transform: scaleX(0.22); }
 }
 
 .hero-eyebrow {
@@ -758,7 +880,7 @@ a {
 /* About */
 .about-section {
   background: var(--cream-deep);
-  padding: 90px 0;
+  padding: 90px 0 64px;
 }
 
 .about-content {
@@ -778,6 +900,14 @@ a {
   object-position: 25% 22%;
   box-shadow: var(--shadow);
   margin-bottom: 22px;
+}
+
+.about-sunflower {
+  display: block;
+  height: 175px;
+  width: auto;
+  margin-top: 40px;
+  pointer-events: none;
 }
 
 .about-content h2 {
