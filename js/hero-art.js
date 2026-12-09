@@ -16,7 +16,7 @@
   if (!stage || !canvas) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  var VER = "?v=61";
+  var VER = "?v=64";
   var W = 2000, H = 861;                      // מידות הפנורמה (פיקסלים)
   var BG_SRC = "images/hero/bg.jpg" + VER;
   // פתיח: העציץ והעלים מצוירים מההתחלה (סרטון הציור של יעל). רקע בלי העציץ + אנימציה שקופה במיקום העציץ.
@@ -301,7 +301,10 @@
   }
 
   function init() {
-    var extras = [loadImage(INTRO.bg).catch(function () { return null; }), loadImage(INTRO.vid).catch(function () { return null; })];
+    var introOn = (window.SITE_OPTIONS || {}).plantIntro !== false;
+    var extras = introOn
+      ? [loadImage(INTRO.bg).catch(function () { return null; }), loadImage(INTRO.vid).catch(function () { return null; })]
+      : [Promise.resolve(null), Promise.resolve(null)];
     Promise.all([loadImage(BG_SRC)].concat(SPRITES.map(function (s) { return loadImage(s.src); }), extras, [loadImage(LAV.src)]))
       .then(function (imgs) {
         var n = SPRITES.length;
