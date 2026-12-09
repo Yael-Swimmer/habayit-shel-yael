@@ -16,7 +16,7 @@
   if (!stage || !canvas) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  var VER = "?v=60";
+  var VER = "?v=61";
   var W = 2000, H = 861;                      // מידות הפנורמה (פיקסלים)
   var BG_SRC = "images/hero/bg.jpg" + VER;
   // פתיח: העציץ והעלים מצוירים מההתחלה (סרטון הציור של יעל). רקע בלי העציץ + אנימציה שקופה במיקום העציץ.
@@ -27,7 +27,13 @@
     ms: 81 * 120 + 200                          // אורך האנימציה (81 פריימים) + רגע
   };
   // זר הלבנדר בפוסטר: אנימציה שקופה בלולאה (הסרטון של יעל) - הזר הסטטי הוסר מהרקע הנקי
-  var LAV = { src: "images/hero/lavender.webp" + VER, rect: [1082.0, 135.0, 84.23, 125.07] };
+  // (אפשר לעבור לזר הסטטי הקודם ב-js/site-options.js, או לבדיקה עם ?lavender=static בכתובת)
+  var opts = window.SITE_OPTIONS || {};
+  var lavParam = (location.search.match(/[?&]lavender=(static|animated)/) || [])[1];
+  var lavAnimated = lavParam ? lavParam === "animated" : opts.lavenderAnimated !== false;
+  var LAV = lavAnimated
+    ? { src: "images/hero/lavender.webp" + VER, rect: [1082.0, 135.0, 84.23, 125.07] }
+    : { src: "images/hero/lavender-static.webp" + VER, rect: [1078.0, 132.0, 90.0, 124.0] };
   // [x, y, רוחב, גובה] של כל ספרייט בתוך הפנורמה + שוליים לתנועה
   var SPRITES = [
     { name: "arm",    src: "images/hero/arm.png" + VER,    rect: [847, 594, 131, 105], pad: 14, mode: 1 },

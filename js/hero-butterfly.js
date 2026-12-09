@@ -14,7 +14,7 @@
   var T_APPROACH = 19, T_LAND = 24, T_LEAVE = 31, T_AWAY = 35;   // מתי מתחילים להתקרב / נוחתים / ממריאים / חוזרים לתעופה חופשית
 
   // הפרפר מצויר ביד (כנף אחת מהקובץ של יעל, והשנייה שיקוף שלה)
-  var VER = "?v=60";
+  var VER = "?v=61";
   var SVG =
     '<img class="hb-wing hb-wing-l" src="images/butterfly-wing-l.png' + VER + '" alt="" draggable="false">' +
     '<img class="hb-wing hb-wing-r" src="images/butterfly-wing-r.png' + VER + '" alt="" draggable="false">';

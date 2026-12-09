@@ -445,5 +445,35 @@ const PRODUCTS = [
     sizes: [
       { label: "ספל", price: 79 }
     ]
+  },
+  {
+    id: "notebook-girl",
+    title: "הילדה והחמניות",
+    categories: ["notebooks"],
+    images: ["images/notebook-girl-a.jpg?v=2", "images/notebook-girl-b.jpg?v=2"],
+    description: "מחברת בכריכה קשה וספירלה, עם איור ילדה צועדת עם זר חמניות. בצד האחורי חמנייה בודדת.",
+    sizes: [
+      { label: "מחברת", price: 65 }
+    ]
+  },
+  {
+    id: "notebook-boat",
+    title: "סירת נייר ולב",
+    categories: ["notebooks"],
+    images: ["images/notebook-boat-a.jpg?v=2", "images/notebook-boat-b.jpg?v=2", "images/notebook-boat-c.jpg?v=2"],
+    description: "מחברת בכריכה קשה וספירלה, עם איור סירת נייר שמושכת אחריה לב. בצד האחורי: \"ומותר ומותר לאהוב\".",
+    sizes: [
+      { label: "מחברת", price: 65 }
+    ]
+  },
+  {
+    id: "notebook-bouquet",
+    title: "ופשוטים הדברים",
+    categories: ["notebooks"],
+    images: ["images/notebook-bouquet-a.jpg?v=2", "images/notebook-bouquet-b.jpg?v=2"],
+    description: "מחברת בכריכה קשה וספירלה, עם איור זר פרחי בר והכיתוב \"ופשוטים הדברים\". בצד האחורי פרחים ועלים פזורים.",
+    sizes: [
+      { label: "מחברת", price: 65 }
+    ]
   }
 ];

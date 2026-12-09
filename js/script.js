@@ -5,6 +5,7 @@ const WHATSAPP_NUMBER = "972525557663";
 let currentCategory = "home";
 
 const CATEGORY_SUBTITLES = {
+  notebooks: "מחברות בכריכה קשה וספירלה, עם איורים שלי. החליקי הצידה כדי לראות את הצד האחורי.",
   cups: "ספלי אמייל מעוצבים - לשטיפה ידנית בלבד (לא במדיח). מומלצים לשתייה קרה, לנטילת ידיים, או כעציץ קטן וחמוד."
 };
 const DEFAULT_SUBTITLE = "כל איור מודפס באיכות גבוהה ונשלח ארוז בקפידה";
@@ -111,7 +112,7 @@ function renderProducts() {
     img.alt = product.title;
     if (product.categories.includes("sukkah")) {
       imageBox.classList.add("poster-ratio");
-    } else if (product.categories.includes("cards") || product.categories.includes("cups")) {
+    } else if (product.categories.includes("cards") || product.categories.includes("cups") || product.categories.includes("notebooks")) {
       imageBox.classList.add("card-photo-ratio");
     }
 
