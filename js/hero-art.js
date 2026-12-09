@@ -16,7 +16,7 @@
   if (!stage || !canvas) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  var VER = "?v=64";
+  var VER = "?v=65";
   var W = 2000, H = 861;                      // מידות הפנורמה (פיקסלים)
   var BG_SRC = "images/hero/bg.jpg" + VER;
   // פתיח: העציץ והעלים מצוירים מההתחלה (סרטון הציור של יעל). רקע בלי העציץ + אנימציה שקופה במיקום העציץ.
@@ -24,7 +24,7 @@
     bg: "images/hero/bg-noplant.jpg" + VER,
     vid: "images/hero/plant-draw.webp" + VER,
     rect: [761.78, 26.53, 125.6, 185.7],       // x, y, רוחב, גובה בפנורמה
-    ms: 81 * 120 + 200                          // אורך האנימציה (81 פריימים) + רגע
+    ms: 51 * 120 + 200                          // אורך האנימציה (51 פריימים) + רגע
   };
   // זר הלבנדר בפוסטר: אנימציה שקופה בלולאה (הסרטון של יעל) - הזר הסטטי הוסר מהרקע הנקי
   // (אפשר לעבור לזר הסטטי הקודם ב-js/site-options.js, או לבדיקה עם ?lavender=static בכתובת)
